@@ -1,0 +1,63 @@
+/* Объёмный вид щита (board3d.js): блоки страницы, повёрнутые в пространстве.
+   Размеры граней — в точках вёрстки, 4 точки на миллиметр. */
+
+#bd-3d-stage { position: absolute; inset: 0; z-index: 2; overflow: hidden; perspective: 3200px; background: radial-gradient(ellipse at 50% 42%, #3b4047 0%, #23262b 55%, #141619 100%); cursor: grab; touch-action: none; user-select: none; }
+#bd-3d-stage.dragging { cursor: grabbing; }
+#bd-3d-stage[hidden] { display: none; }
+
+/* Начало координат — в середине окна. Вложенные блоки не сплющиваются в плоскость. */
+/* Сцена тёмная в обеих темах, поэтому выделение здесь — светлым петролем. */
+.b3-world { --accent: #56b6c4; --accent-rgb: 86 182 196; position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; transform-origin: 0 0; }
+.b3-device, .b3-rail, .b3-box, .b3-tie { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; }
+
+.b3-face { position: absolute; left: 0; top: 0; box-sizing: border-box; transform-origin: 0 0; background-color: #f7f8f9; background-repeat: no-repeat; border: 1px solid #9aa2ab; }
+/* Свет сверху-слева: верх светлее, низ и правый бок темнее. */
+.b3-face.top { background-color: #e9ecef; }
+.b3-face.left { background-color: #d3d8dd; }
+.b3-face.right { background-color: #c3c9cf; }
+.b3-face.bottom { background-color: #b4bbc2; }
+/* Задняя стенка тёмная, как фон на снимках собранных щитов: на ней читаются цвета проводов. */
+.b3-face.plate { background: linear-gradient(160deg, #343941, #25292f); border-color: #4a515a; }
+
+.b3-rail .b3-face { background-color: #c2c8ce; border-color: #7f8891; }
+.b3-rail .b3-face.front { background-color: #dde1e5; }
+.b3-rail .b3-face.bottom, .b3-rail .b3-face.right { background-color: #a3abb3; }
+
+.b3-device { cursor: pointer; }
+.b3-device.unsure .b3-face { border-style: dashed; opacity: 0.75; }
+.b3-device.selected .b3-face { border: 3px solid var(--accent); }
+.b3-device:hover .b3-face.front { box-shadow: inset 0 0 0 3px rgb(var(--accent-rgb) / 0.6); }
+
+.b3-series { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 20px; color: #3a424b; text-align: center; overflow: hidden; }
+.b3-name { position: absolute; left: 0; top: 0; padding: 1px 6px; font-size: 20px; line-height: 24px; font-weight: 600; color: #fff; background: rgb(58 66 75 / 0.85); border-radius: 0 0 4px 0; white-space: nowrap; }
+.b3-device.selected .b3-name { background: var(--accent); color: #06262c; }
+
+.b3-bar { position: absolute; left: 8px; right: 8px; bottom: 8px; display: flex; gap: 6px; align-items: center; font-size: 12px; cursor: default; }
+.b3-bar button { flex: none; white-space: nowrap; }
+.b3-bar span { padding: 2px 8px; border-radius: 5px; background: rgb(255 255 255 / 0.8); color: #3a424b; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.b3-bar span:empty { display: none; }
+.b3-note { position: absolute; left: 8px; top: 8px; max-width: calc(100% - 16px); padding: 3px 8px; border-radius: 5px; background: var(--warn-soft); border: 1px solid var(--warn-line); color: var(--warn-text); font-size: 12px; }
+/* Гнездо клеммы на верхней или нижней грани. */
+.b3-device .b3-face.socket { background: #20262d; border: 0; border-radius: 2px; opacity: 1; }
+/* Корпус щита: бока полупрозрачные, чтобы было видно содержимое; спереди только рамка. */
+.b3-box .b3-face { pointer-events: none; }
+.b3-box .b3-face:not(.plate):not(.rim) { background-color: rgb(200 207 214 / 0.14); border: 2px solid #7f8891; }
+.b3-face.rim { background: none; border: 6px solid #7f8891; }
+/* Провод: полоска вдоль оси, повёрнутая лицом к глазу (board3d.js, faceTubes); блик по ширине
+   и круглые концы делают её круглой, а стыки кусков на сгибах — гладкими. Сквозь провода щёлкают по устройствам. */
+.b3-wire { position: absolute; left: 0; top: 0; box-sizing: border-box; transform-origin: 0 0; pointer-events: none; border-radius: 999px; }
+/* Витая пара подробно: на полоске нарисованы две жилы, между ними она прозрачна. */
+.b3-wire.twist { border-radius: 0; background-repeat: repeat-x; }
+/* Бирка с номером провода: трубка чуть толще провода, надпись вдоль него. */
+.b3-wire.sleeve { border-radius: 3px; overflow: hidden; text-align: center; font-weight: 700; color: #20262d; white-space: nowrap; }
+.b3-wire.sleeve span { display: block; }
+.b3-wire.chosen { box-shadow: 0 0 0 7px rgb(var(--accent-rgb) / 0.7); }
+/* Тень провода на задней стенке: лежит в её плоскости, к краям сходит на нет. */
+.b3-shadow { position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; border-radius: 999px; background: linear-gradient(to bottom, rgb(0 0 0 / 0), rgb(0 0 0 / 0.42) 50%, rgb(0 0 0 / 0)); }
+.b3-bar button.active { border-color: var(--accent); color: var(--accent); }
+#bd-3d.active { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+/* Стяжка жгута: чёрная лента и замок; свет сверху слева, как у корпусов. */
+.b3-tie { pointer-events: none; }
+.b3-tie .b3-face { background-color: #17191d; border-color: #05060a; }
+.b3-tie .b3-face.front { background-color: #2b2f35; }
+.b3-tie .b3-face.top, .b3-tie .b3-face.left { background-color: #22262b; }

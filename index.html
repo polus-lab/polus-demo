@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Polus</title>
+<link rel="stylesheet" href="style.css?v=6c379c10323e99dc">
+<link rel="stylesheet" href="equipment.css?v=6c379c10323e99dc">
+<link rel="stylesheet" href="board.css?v=6c379c10323e99dc">
+<link rel="stylesheet" href="board3d.css?v=6c379c10323e99dc">
+</head>
+<body>
+<header>
+  <nav class="modes" aria-label="Раздел">
+    <button data-mode="panel" class="active">Щит</button>
+    <button data-mode="board">Монтаж</button>
+    <button data-mode="equipment">Оборудование</button>
+  </nav>
+  <button id="theme" title="Тема: светлая или тёмная" aria-label="Переключить тему">◐</button>
+  <div class="title">
+    <strong id="project-name">Polus</strong>
+    <span id="file-name" class="muted"></span>
+  </div>
+  <div id="summary" class="summary"></div>
+  <div class="tools">
+    <details class="layers" id="layers">
+      <summary>Слои</summary>
+      <div class="layers-list">
+        <label><input type="checkbox" data-layer="findings" checked> находки проверок</label>
+        <label><input type="checkbox" data-layer="combs" checked> гребёнки</label>
+        <label><input type="checkbox" data-layer="buses-n" checked> шины N</label>
+        <label><input type="checkbox" data-layer="buses-pe" checked> шины PE</label>
+        <div class="layers-title">Провода</div>
+        <label><input type="checkbox" data-layer="wires-l" checked> фазные</label>
+        <label><input type="checkbox" data-layer="wires-n" checked> нулевые (N)</label>
+        <label><input type="checkbox" data-layer="wires-pe" checked> защитные (PE)</label>
+        <label><input type="checkbox" id="all-wires"> все сразу, а не только выбранного</label>
+      </div>
+    </details>
+    <span class="zoom">
+      <button id="zoom-out" title="Мельче">−</button>
+      <button id="zoom-fit" title="По ширине">по ширине</button>
+      <button id="zoom-in" title="Крупнее">+</button>
+    </span>
+    <button id="undo" hidden title="Вернуть файл к виду до последней правки из окна">Отменить правку</button>
+    <button id="open-file" hidden>Открыть…</button>
+  </div>
+</header>
+
+<main id="panel-view">
+  <section id="stage" aria-label="Фасад щита"></section>
+
+  <aside>
+    <nav id="tabs">
+      <button data-tab="device" class="active">Аппарат</button>
+      <button data-tab="findings">Находки <span id="count-findings" class="count"></span></button>
+      <button data-tab="circuits">Группы</button>
+      <button data-tab="rules">Проверки</button>
+      <button data-tab="report">Отчёт</button>
+    </nav>
+    <div id="panel-device" class="tab-panel"></div>
+    <div id="panel-findings" class="tab-panel" hidden></div>
+    <div id="panel-circuits" class="tab-panel" hidden></div>
+    <div id="panel-rules" class="tab-panel" hidden></div>
+    <div id="panel-report" class="tab-panel" hidden></div>
+  </aside>
+</main>
+
+<main id="board-view" hidden></main>
+
+<main id="equipment-view" hidden></main>
+
+<script src="web.js?v=6c379c10323e99dc"></script>
+<script src="app.js?v=6c379c10323e99dc"></script>
+<script src="equipment.js?v=6c379c10323e99dc"></script>
+<script src="board.js?v=6c379c10323e99dc"></script>
+<script src="board3d.js?v=6c379c10323e99dc"></script>
+</body>
+</html>

@@ -1,0 +1,444 @@
+{
+  "schema_version": 7,
+  "name": "Пример: контроллер и модули Wiren Board",
+  "norm_profile": "ru",
+  "rails": [
+    {
+      "id": "1",
+      "x": 0,
+      "y": 0,
+      "length": 432
+    },
+    {
+      "id": "2",
+      "x": 0,
+      "y": 150,
+      "length": 432
+    },
+    {
+      "id": "3",
+      "x": 0,
+      "y": 300,
+      "length": 432
+    }
+  ],
+  "devices": [
+    {
+      "id": "A1",
+      "family": "wb-8-5",
+      "rail": "1",
+      "x": 0,
+      "modules": {
+        "MOD1": "wbe2-do-r6c-1",
+        "MOD2": "wbe2-i-knx"
+      }
+    },
+    {
+      "id": "A2",
+      "family": "wbio-do-r1g-16",
+      "rail": "1",
+      "x": 106,
+      "host": "A1"
+    },
+    {
+      "id": "A3",
+      "family": "wb-mr6c-v3",
+      "rail": "2",
+      "x": 0
+    },
+    {
+      "id": "A4",
+      "family": "wb-mr6c-v3",
+      "rail": "2",
+      "x": 53
+    },
+    {
+      "id": "A5",
+      "family": "wb-mdm3",
+      "rail": "2",
+      "x": 106
+    },
+    {
+      "id": "A6",
+      "family": "wb-led",
+      "rail": "2",
+      "x": 159
+    },
+    {
+      "id": "A7",
+      "family": "wb-map12e",
+      "rail": "3",
+      "x": 0
+    },
+    {
+      "id": "A8",
+      "family": "wb-mrps6",
+      "rail": "3",
+      "x": 106
+    },
+    {
+      "id": "QF1",
+      "family": "abb-S201",
+      "rail": "3",
+      "x": 200
+    },
+    {
+      "id": "A9",
+      "family": "wb-mr6c-v3",
+      "rail": "2",
+      "x": 195
+    },
+    {
+      "id": "A10",
+      "family": "wb-mr6c-v3",
+      "rail": "2",
+      "x": 248
+    },
+    {
+      "id": "A11",
+      "family": "wb-mr6c-v3",
+      "rail": "2",
+      "x": 301
+    },
+    {
+      "id": "A12",
+      "family": "wb-mr6c-v3",
+      "rail": "2",
+      "x": 354
+    }
+  ],
+  "wires": [
+    {
+      "id": "1",
+      "a": {
+        "placement": "A1",
+        "terminal": "RS485-1.A"
+      },
+      "b": {
+        "placement": "A3",
+        "terminal": "A"
+      },
+      "color": "orange",
+      "pair": "P1"
+    },
+    {
+      "id": "2",
+      "a": {
+        "placement": "A1",
+        "terminal": "RS485-1.B"
+      },
+      "b": {
+        "placement": "A3",
+        "terminal": "B"
+      },
+      "color": "white",
+      "pair": "P1"
+    },
+    {
+      "id": "3",
+      "a": {
+        "placement": "A3",
+        "terminal": "A"
+      },
+      "b": {
+        "placement": "A4",
+        "terminal": "A"
+      },
+      "color": "orange",
+      "pair": "P2"
+    },
+    {
+      "id": "4",
+      "a": {
+        "placement": "A3",
+        "terminal": "B"
+      },
+      "b": {
+        "placement": "A4",
+        "terminal": "B"
+      },
+      "color": "white",
+      "pair": "P2"
+    },
+    {
+      "id": "5",
+      "a": {
+        "placement": "A4",
+        "terminal": "A"
+      },
+      "b": {
+        "placement": "A5",
+        "terminal": "A"
+      },
+      "color": "orange",
+      "pair": "P3"
+    },
+    {
+      "id": "6",
+      "a": {
+        "placement": "A4",
+        "terminal": "B"
+      },
+      "b": {
+        "placement": "A5",
+        "terminal": "B"
+      },
+      "color": "white",
+      "pair": "P3"
+    },
+    {
+      "id": "7",
+      "a": {
+        "placement": "A5",
+        "terminal": "A"
+      },
+      "b": {
+        "placement": "A6",
+        "terminal": "A"
+      },
+      "color": "orange",
+      "pair": "P4"
+    },
+    {
+      "id": "8",
+      "a": {
+        "placement": "A5",
+        "terminal": "B"
+      },
+      "b": {
+        "placement": "A6",
+        "terminal": "B"
+      },
+      "color": "white",
+      "pair": "P4"
+    },
+    {
+      "id": "9",
+      "a": {
+        "placement": "A6",
+        "terminal": "A"
+      },
+      "b": {
+        "placement": "A7",
+        "terminal": "A"
+      },
+      "color": "orange",
+      "pair": "P5"
+    },
+    {
+      "id": "10",
+      "a": {
+        "placement": "A6",
+        "terminal": "B"
+      },
+      "b": {
+        "placement": "A7",
+        "terminal": "B"
+      },
+      "color": "white",
+      "pair": "P5"
+    },
+    {
+      "id": "11",
+      "a": {
+        "placement": "A3",
+        "terminal": "V+"
+      },
+      "b": {
+        "placement": "A4",
+        "terminal": "V+"
+      },
+      "color": "red"
+    },
+    {
+      "id": "12",
+      "a": {
+        "placement": "A3",
+        "terminal": "GND"
+      },
+      "b": {
+        "placement": "A4",
+        "terminal": "GND"
+      },
+      "color": "black"
+    },
+    {
+      "id": "13",
+      "a": {
+        "placement": "A4",
+        "terminal": "V+"
+      },
+      "b": {
+        "placement": "A5",
+        "terminal": "V+"
+      },
+      "color": "red"
+    },
+    {
+      "id": "14",
+      "a": {
+        "placement": "A1",
+        "terminal": "RS485-1.Vout"
+      },
+      "b": {
+        "placement": "A3",
+        "terminal": "V+"
+      },
+      "color": "red"
+    },
+    {
+      "id": "15",
+      "a": {
+        "placement": "A1",
+        "terminal": "RS485-1.GND"
+      },
+      "b": {
+        "placement": "A3",
+        "terminal": "GND"
+      },
+      "color": "black"
+    },
+    {
+      "id": "16",
+      "a": {
+        "placement": "A3",
+        "terminal": "N"
+      },
+      "b": {
+        "placement": "A4",
+        "terminal": "N"
+      }
+    },
+    {
+      "id": "17",
+      "a": {
+        "placement": "A3",
+        "terminal": "K1"
+      },
+      "b": {
+        "placement": "A2",
+        "terminal": "1"
+      },
+      "color": "brown"
+    },
+    {
+      "id": "18",
+      "a": {
+        "placement": "QF1",
+        "terminal": "2"
+      },
+      "b": {
+        "placement": "A3",
+        "terminal": "C1"
+      },
+      "color": "brown"
+    },
+    {
+      "id": "19",
+      "a": {
+        "placement": "A1",
+        "terminal": "RS485-2.A"
+      },
+      "b": {
+        "placement": "A9",
+        "terminal": "A"
+      },
+      "color": "red",
+      "pair": "P6"
+    },
+    {
+      "id": "20",
+      "a": {
+        "placement": "A1",
+        "terminal": "RS485-2.B"
+      },
+      "b": {
+        "placement": "A9",
+        "terminal": "B"
+      },
+      "color": "white",
+      "pair": "P6"
+    },
+    {
+      "id": "21",
+      "a": {
+        "placement": "A9",
+        "terminal": "A"
+      },
+      "b": {
+        "placement": "A11",
+        "terminal": "A"
+      },
+      "color": "red",
+      "pair": "P7"
+    },
+    {
+      "id": "22",
+      "a": {
+        "placement": "A11",
+        "terminal": "A"
+      },
+      "b": {
+        "placement": "A12",
+        "terminal": "A"
+      },
+      "color": "red",
+      "pair": "P8"
+    },
+    {
+      "id": "23",
+      "a": {
+        "placement": "A9",
+        "terminal": "B"
+      },
+      "b": {
+        "placement": "A11",
+        "terminal": "B"
+      },
+      "color": "white",
+      "pair": "P7"
+    },
+    {
+      "id": "24",
+      "a": {
+        "placement": "A11",
+        "terminal": "B"
+      },
+      "b": {
+        "placement": "A12",
+        "terminal": "B"
+      },
+      "color": "white",
+      "pair": "P8"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "P1"
+    },
+    {
+      "id": "P2"
+    },
+    {
+      "id": "P3"
+    },
+    {
+      "id": "P4"
+    },
+    {
+      "id": "P5"
+    },
+    {
+      "id": "P6"
+    },
+    {
+      "id": "P7",
+      "lanes": [
+        211.6
+      ]
+    },
+    {
+      "id": "P8"
+    }
+  ]
+}

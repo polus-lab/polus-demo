@@ -1,0 +1,168 @@
+/* Пробный редактор щита. Список, панель инструментов и правая панель — общие
+   с редактором оборудования (equipment.css). */
+
+body.mode-board header .title,
+body.mode-board header .summary,
+body.mode-board header .tools { display: none; }
+
+.bd-stage { flex: 1; min-height: 0; display: flex; position: relative; }
+#bd-canvas { flex: 1; min-height: 0; min-width: 0; width: 100%; background: var(--canvas); outline: none; touch-action: none; }
+#bd-canvas.panning { cursor: grabbing; }
+#bd-canvas.tool-wire, #bd-canvas.tool-pair, #bd-canvas.tool-place { cursor: crosshair; }
+#bd-canvas text { font-family: "Segoe UI", system-ui, sans-serif; user-select: none; }
+
+.bd-rail rect { fill: var(--rail); stroke: var(--rail-line); stroke-width: 0.4; }
+.bd-rail line { stroke: var(--rail-line); stroke-width: 0.4; }
+.bd-rail text { fill: var(--muted); }
+
+.tool-select .bd-device { cursor: grab; }
+.bd-device .body { fill: #fff; stroke: #8d969f; stroke-width: 0.35; }
+.bd-device .body.guess { fill: #fbfbfc; stroke-dasharray: 2 1.4; }
+.bd-device .frame { fill: none; stroke: transparent; stroke-width: 1.1; }
+.bd-device.bad .frame { stroke: var(--warning); }
+.bd-device.selected .frame { stroke: var(--accent); }
+.bd-device .name rect { fill: #3a424b; opacity: 0.85; }
+.bd-device .name text { fill: #fff; font-weight: 600; }
+.bd-device.selected .name rect { fill: var(--accent); opacity: 1; }
+.bd-device .badge { display: none; }
+.bd-device.bad .badge { display: inline; }
+.bd-device .badge circle { fill: var(--warning); }
+.bd-device .badge text { fill: #fff; font-weight: 700; }
+
+#bd-wires path { fill: none; stroke-linejoin: round; pointer-events: none; }
+#bd-wires .glow { stroke: var(--accent); stroke-width: 6; opacity: 0.35; stroke-linecap: round; }
+#bd-wires .warn { stroke: var(--warning); stroke-width: 5; opacity: 0.45; stroke-linecap: round; }
+#bd-wires .hit { stroke: transparent; stroke-width: 5; pointer-events: stroke; cursor: pointer; }
+#bd-wires .hit.thin { stroke-width: 2.2; }
+#bd-wires .casing { opacity: 0.75; }
+#bd-wires .behind { opacity: 0.4; }
+.tool-wire #bd-wires .hit, .tool-pair #bd-wires .hit, .tool-place #bd-wires .hit { pointer-events: none; }
+
+#bd-tags-layer g { cursor: pointer; }
+#bd-tags-layer rect { fill: #fff8d6; stroke: #6b6f75; stroke-width: 0.3; }
+#bd-tags-layer text { fill: #1c2126; font-weight: 600; pointer-events: none; }
+#bd-tags-layer g:hover rect, #bd-tags-layer .chosen rect { stroke: var(--accent); stroke-width: 0.6; }
+#bd-canvas.focus #bd-wires > g:not(.chosen), #bd-canvas.focus #bd-tags-layer > g:not(.chosen) { opacity: 0.18; }
+.tool-wire #bd-tags-layer g, .tool-pair #bd-tags-layer g, .tool-place #bd-tags-layer g { pointer-events: none; }
+
+.bd-terminal { fill: transparent; stroke: transparent; stroke-width: 0.35; }
+.bd-terminal.wiring { stroke: var(--accent); fill: rgb(var(--accent-rgb) / 0.12); cursor: crosshair; }
+.bd-terminal.wiring.off { stroke: #9aa0a6; fill: rgb(120 120 120 / 0.15); }
+.bd-terminal.hover { stroke: var(--accent); fill: rgb(var(--accent-rgb) / 0.3); }
+.bd-terminal.chosen { stroke: #fff; fill: var(--accent); }
+.tool-select .bd-terminal { cursor: crosshair; }
+
+#bd-overlay .rubber { stroke: var(--accent); stroke-dasharray: 2 1.5; pointer-events: none; }
+#bd-overlay .ghost { fill: rgb(var(--accent-rgb) / 0.15); stroke: var(--accent); pointer-events: none; }
+#bd-overlay .frame-pick { fill: rgb(var(--accent-rgb) / 0.1); stroke: var(--accent); pointer-events: none; }
+#bd-overlay .frame-pick.touching { fill: rgb(22 163 74 / 0.12); stroke: #15803d; stroke-dasharray: 2 1.5; }
+/* Ось привязки участка провода к соседнему. */
+#bd-overlay .snap { stroke: var(--accent); opacity: 0.6; pointer-events: none; }
+#bd-overlay .handle { fill: #fff; stroke: var(--accent); }
+#bd-overlay .handle.flat { cursor: ns-resize; }
+#bd-overlay .handle.upright { cursor: ew-resize; }
+
+.bd-problems { display: flex; flex-direction: column; gap: 4px; margin: 8px 0; }
+.bd-problems > button { text-align: left; border-color: var(--warn-line); background: var(--warn-soft); color: var(--warn-text); }
+.bd-problems > button.critical { border-color: var(--bad-line); background: var(--bad-soft); color: var(--bad-text); }
+.bd-problems > button.advice { border-color: var(--line); background: var(--hover); color: inherit; }
+.bd-problems.rule { border-left: 3px solid var(--warn-line); padding-left: 8px; font-size: 12px; }
+.bd-problems p, .bd-rule p { margin: 6px 0; overflow-wrap: anywhere; }
+.bd-problems > button.active { outline: 2px solid var(--accent); outline-offset: 1px; }
+.bd-problems summary, .bd-rule summary { cursor: pointer; }
+.bd-problems summary { color: var(--muted); }
+.bd-pack { margin: 6px 0; font-size: 12px; }
+.bd-pack > button, .bd-pack .error button { font-size: 12px; padding: 1px 6px; }
+.bd-rule { margin: 4px 0; }
+.bd-rule.off summary { color: var(--muted); }
+.bd-rule .found { color: var(--warn-text); font-weight: 600; }
+
+.bd-rails { display: grid; grid-template-columns: auto 1fr 1fr 1fr auto; gap: 4px 6px; align-items: center; font-size: 12px; }
+.bd-rails form { display: contents; }
+.bd-rails b { min-width: 14px; }
+.bd-rails input { width: 100%; min-width: 0; border: 1px solid var(--line); border-radius: 5px; padding: 2px 6px; }
+.bd-rails button { padding: 1px 7px; }
+
+.bd-tabs { display: flex; margin: 10px -14px 10px; border-bottom: 1px solid var(--line); position: sticky; top: -12px; background: var(--surface); z-index: 2; }
+.bd-tabs button { flex: 1; border: 0; border-bottom: 2px solid transparent; border-radius: 0; padding: 7px 4px; background: none; white-space: nowrap; }
+.bd-tabs button.active { border-bottom-color: var(--accent); color: var(--accent); font-weight: 600; }
+.bd-back { margin: 0 0 6px; }
+.bd-back button { font-size: 12px; padding: 1px 8px; }
+.bd-link { border: 0; background: none; padding: 0; color: var(--accent); text-decoration: underline; font-size: inherit; text-align: left; }
+
+.bd-totals i, .bd-pick-color i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--swatch-line); flex-shrink: 0; }
+.bd-totals td:first-child { overflow-wrap: anywhere; }
+.bd-totals .n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bd-totals th.n { white-space: normal; }
+.bd-totals th { position: static; font-size: 12px; }
+.bd-totals .sub td { border-bottom: 0; padding-top: 1px; padding-bottom: 1px; color: var(--muted); font-size: 12px; }
+.bd-totals .sub td:first-child { padding-left: 16px; }
+.bd-totals tfoot td { font-weight: 600; border-bottom: 0; }
+
+.bd-type { border-bottom: 1px solid var(--line-soft); padding: 4px 0; }
+.bd-type summary { cursor: pointer; }
+.bd-type form { margin: 8px 0; }
+.eq-form > label.check { color: inherit; }
+.eq-form label.check input { width: auto; }
+.bd-defaults { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); gap: 4px 8px; align-items: center; font-size: 12px; margin-bottom: 6px; }
+.bd-defaults select { width: 100%; min-width: 0; border: 1px solid var(--line); border-radius: 5px; padding: 2px 4px; background: var(--surface); font: inherit; }
+.bd-enclosure { width: 100%; min-width: 0; border: 1px solid var(--line); border-radius: 5px; padding: 3px 4px; background: var(--surface); font: inherit; margin-bottom: 4px; }
+.bd-pick-color { display: flex; align-items: center; gap: 5px; min-width: 0; }
+
+.bd-term-group { margin: 6px 0; font-size: 12px; }
+.bd-term-group .eq-terms { margin-top: 2px; }
+.bd-term-group sub { color: var(--muted); margin-left: 3px; }
+
+.bd-list-head { flex-wrap: wrap; font-size: 13px; }
+.bd-list-head input:not([type]) { flex: 1 1 100%; }
+.bd-list-head select { flex: 1 1 100%; min-width: 0; border: 1px solid var(--line); border-radius: 6px; padding: 3px 4px; background: var(--surface); font: inherit; }
+.bd-list-head label { display: flex; gap: 4px; align-items: center; color: var(--muted); }
+.bd-list-head input[type="checkbox"] { flex: none; }
+/* Плотнее, чем в редакторе оборудования: кнопок больше, а при обеих панелях место узкое. */
+#bd-tools { flex-wrap: wrap; gap: 4px; }
+#bd-tools button { padding-left: 7px; padding-right: 7px; }
+#bd-tools .sep { margin: 0 2px; }
+#bd-tools .right { margin-left: auto; }
+
+#bd-tip { position: absolute; pointer-events: none; background: #1c2126; color: #fff; font-size: 12px; padding: 2px 8px; border-radius: 5px; white-space: nowrap; z-index: 3; }
+.bd-settings { position: absolute; top: 8px; right: 8px; z-index: 4; width: 300px; max-width: calc(100% - 16px); max-height: calc(100% - 16px); overflow: auto; display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 6px 18px rgb(0 0 0 / 0.15); font-size: 13px; }
+.bd-settings > b { font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.bd-settings label { display: flex; align-items: center; gap: 6px; }
+.bd-settings select, .bd-settings input[inputmode] { border: 1px solid var(--line); border-radius: 6px; padding: 2px 6px; background: var(--surface); font: inherit; width: 100px; margin-left: auto; }
+.bd-settings input[type="range"] { margin-left: auto; width: 120px; }
+.bd-settings summary { cursor: pointer; }
+.bd-keys { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; margin-top: 6px; font-size: 12px; }
+#bd-message { overflow: hidden; text-overflow: ellipsis; }
+#bd-message .caution { color: var(--warn-text); font-weight: 600; }
+.bd-settings.bd-help { width: 380px; }
+
+.bd-wires { display: flex; flex-direction: column; }
+.bd-wires button {
+  display: grid;
+  grid-template-columns: 12px 24px 1fr auto;
+  gap: 6px;
+  align-items: center;
+  text-align: left;
+  border: 0;
+  border-bottom: 1px solid var(--line-soft);
+  border-radius: 0;
+  padding: 4px 2px;
+  font-size: 12px;
+}
+.bd-wires button:hover { background: var(--hover); }
+.bd-wires i { width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--swatch-line); }
+.bd-wires .mono { overflow-wrap: anywhere; }
+
+.bd-end { margin: 6px 0; }
+.bd-colors { display: flex; flex-wrap: wrap; gap: 4px; margin: 5px 0; align-items: center; }
+.bd-colors button { width: 22px; height: 22px; padding: 0; border-radius: 50%; border-color: var(--swatch-line); }
+.bd-colors button[data-color=""] { width: auto; border-radius: 6px; padding: 0 7px; font-size: 12px; }
+.bd-marks circle { fill: #fff; stroke: #8d969f; stroke-width: 0.3; }
+.bd-marks text { fill: #5b636d; }
+.bd-colors button.on { outline: 2px solid var(--accent); outline-offset: 1px; }
+#board-view .danger { color: var(--critical); }
+#board-view .error { color: var(--critical); }
+#board-view button:disabled { opacity: 0.5; cursor: default; }
+/* Тёмная тема: кромка провода светлая — иначе чёрный и коричневый провод теряются на тёмном поле. */
+:root[data-theme="dark"] #bd-wires .casing { stroke: #d5dbe1; opacity: 0.6; }
+:root[data-theme="dark"] #bd-wires .behind { opacity: 0.5; }
