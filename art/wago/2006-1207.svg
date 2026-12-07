@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 7.5 57.4" width="7.5mm" height="57.4mm">
+<defs>
+<linearGradient id="tb" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#3f8f3f"/><stop offset=".5" stop-color="#52aa52"/><stop offset="1" stop-color="#3b873b"/></linearGradient>
+<linearGradient id="slot" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#121315"/><stop offset="1" stop-color="#34363a"/></linearGradient>
+<radialGradient id="hole" cx=".5" cy=".5" r=".5"><stop offset=".8" stop-color="#5c5f63"/><stop offset="1" stop-color="#a9abad"/></radialGradient>
+<radialGradient id="screw" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#f6f9fb"/><stop offset=".55" stop-color="#b9c2c8"/><stop offset="1" stop-color="#7b858c"/></radialGradient>
+</defs>
+<rect x="0.05" y="0" width="7.4" height="57.4" rx="0.35" fill="url(#tb)" stroke="#6f7276" stroke-width=".12"/>
+<rect x="0.15" y="0.1" width="1.8" height="57.2" rx="0.25" fill="#e8c21a"/>
+<rect x="5.55" y="0.1" width="1.8" height="57.2" rx="0.25" fill="#e8c21a"/>
+<rect x="1.42" y="2.65" width="4.65" height="5.35" rx="1.16" fill="url(#slot)"/>
+<rect x="1.98" y="8.93" width="3.53" height="3.25" rx="0.2" fill="#2f3134" stroke="#55585c" stroke-width=".1"/>
+<rect x="1.42" y="49.4" width="4.65" height="5.35" rx="1.16" fill="url(#slot)"/>
+<rect x="1.98" y="45.22" width="3.53" height="3.25" rx="0.2" fill="#2f3134" stroke="#55585c" stroke-width=".1"/>
+<rect x="1.5" y="23" width="4.5" height="4.4" rx="0.3" fill="url(#slot)" opacity=".8"/>
+<rect x="0.9" y="29.9" width="5.7" height="4.8" rx="0.2" fill="#f4f4f2" stroke="#9a9c9f" stroke-width=".08"/>
+</svg>

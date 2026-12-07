@@ -1,0 +1,217 @@
+/* Редактор оборудования. */
+
+[hidden] { display: none !important; }
+
+.modes { display: flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.modes button { border: 0; border-radius: 0; padding: 4px 12px; }
+.modes button.active { background: var(--accent); color: var(--on-accent); }
+
+body.mode-equipment header .title,
+body.mode-equipment header .summary,
+body.mode-equipment header .tools { display: none; }
+
+#equipment-view { --ai: #b45309; --own: var(--accent); }
+
+/* --- список устройств ------------------------------------------------------ */
+
+.eq-list {
+  width: 250px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+  min-height: 0;
+}
+.eq-list-head { display: flex; gap: 6px; padding: 10px; border-bottom: 1px solid var(--line); }
+.eq-list-head input { flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; }
+.eq-items { flex: 1; overflow: auto; }
+.eq-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  border-bottom: 1px solid var(--line-soft);
+  border-radius: 0;
+  padding: 7px 12px;
+}
+.eq-item:hover { background: var(--hover); }
+.eq-item.active { background: var(--accent-soft); }
+.eq-item b { display: block; font-weight: 600; }
+.eq-item span { font-size: 12px; color: var(--muted); }
+/* Строка с иконкой устройства: иконка слева, подписи справа. */
+button.eq-item { display: flex; align-items: center; gap: 9px; padding-left: 9px; }
+.eq-text { flex: 1; min-width: 0; }
+.eq-item .eq-text { font-size: inherit; color: inherit; }
+/* Лист под рисунком светлый в обеих темах: рисунки сделаны под белый корпус. */
+.eq-icon {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 5px;
+  background: var(--paper);
+  border: 1px solid var(--line-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.eq-icon img { max-width: 30px; max-height: 30px; }
+/* Рисунка нет — условный корпус. */
+.eq-icon:empty::before { content: ""; width: 14px; height: 22px; border: 1.5px solid #b6bec6; border-radius: 2px; }
+#icon-peek {
+  position: fixed;
+  z-index: 50;
+  padding: 10px;
+  border-radius: 8px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 28px rgb(0 0 0 / 0.28);
+  pointer-events: none;
+}
+#icon-peek img { display: block; max-width: 220px; max-height: 220px; min-width: 60px; min-height: 60px; }
+.eq-item .wait { color: var(--ai); }
+
+/* --- холст ----------------------------------------------------------------- */
+
+.eq-center { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.eq-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding: 6px 10px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.eq-tools .sep { width: 1px; height: 20px; background: var(--line); margin: 0 4px; }
+.eq-tools button.active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.eq-tools button:disabled { opacity: 0.4; cursor: default; border-color: var(--line); }
+.eq-tools label { display: flex; align-items: center; gap: 4px; white-space: nowrap; }
+.eq-tools select { border: 1px solid var(--line); border-radius: 6px; padding: 2px 4px; background: var(--surface); font: inherit; }
+.eq-tools input[type="range"] { width: 70px; }
+.eq-tools > * { flex-shrink: 0; }
+/* Место под список занято всегда: панель не прыгает при смене инструмента. */
+#eq-linkkind { width: 98px; visibility: hidden; }
+#eq-linkkind.shown { visibility: visible; }
+
+#eq-canvas { flex: 1; min-height: 0; width: 100%; display: block; background: var(--canvas); touch-action: none; user-select: none; outline: none; }
+#eq-canvas.tool-terminal, #eq-canvas.tool-row { cursor: crosshair; }
+#eq-canvas.panning { cursor: grabbing; }
+#eq-canvas text { pointer-events: none; font-family: "Segoe UI", sans-serif; }
+
+.eq-body { fill: #fff; stroke: #4b5563; }
+.eq-body.guess { stroke-dasharray: 2 1.4; fill: #fafafa; }
+.eq-grid { stroke: var(--grid); }
+
+.eq-terminal { cursor: move; }
+.eq-terminal .dot { fill: rgba(11, 99, 206, 0.25); stroke: var(--own); }
+.eq-terminal.ai .dot { fill: rgba(217, 119, 6, 0.28); stroke: var(--ai); }
+.eq-terminal:hover .dot { fill-opacity: 1; }
+.eq-terminal.selected .dot { fill: #ffd84d; stroke: #111; }
+.eq-terminal .tag { fill: var(--own); }
+.eq-terminal.ai .tag { fill: var(--ai); }
+.eq-terminal text { fill: #fff; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
+.tool-link .eq-terminal { cursor: pointer; }
+.eq-terminal.link-start .dot { fill: #16a34a; stroke: #14532d; }
+
+.eq-link { fill: none; stroke: #16a34a; stroke-opacity: 0.75; pointer-events: none; }
+.eq-link.ai { stroke: var(--ai); }
+.eq-link.through { stroke: #7c3aed; }
+.eq-link.contact { stroke-dasharray: 1.2 0.7; }
+.eq-guide { stroke: #e11d8f; pointer-events: none; }
+.eq-marquee { fill: rgba(11, 99, 206, 0.1); stroke: var(--own); pointer-events: none; }
+.eq-ghost { fill: rgba(22, 163, 74, 0.35); stroke: #15803d; pointer-events: none; }
+
+.eq-status {
+  display: flex;
+  gap: 16px;
+  padding: 3px 12px;
+  font-size: 12px;
+  color: var(--muted);
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  height: 25px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+#eq-message { overflow: hidden; text-overflow: ellipsis; }
+.eq-status .error { color: var(--critical); font-weight: 600; }
+.eq-status .coords { margin-left: auto; flex-shrink: 0; font-family: Consolas, monospace; }
+
+/* --- свойства --------------------------------------------------------------- */
+
+.eq-side { width: 360px; flex-shrink: 0; overflow: auto; background: var(--surface); border-left: 1px solid var(--line); padding: 12px 14px; }
+.eq-side h2 { overflow-wrap: anywhere; }
+.eq-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 8px 0;
+  padding: 6px 10px;
+  border: 1px solid var(--warn-line);
+  border-radius: 6px;
+  background: var(--warn-soft);
+  color: var(--warn-text);
+}
+.eq-banner.ok { border-color: var(--ok-line); background: var(--ok-soft); color: var(--ok-text); }
+.eq-form { display: grid; grid-template-columns: 110px 1fr; gap: 6px 10px; align-items: center; }
+.eq-form > label { color: var(--muted); }
+.eq-form input, .eq-form select {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 3px 8px;
+  background: var(--surface);
+  font: inherit;
+}
+.eq-form input:focus, .eq-form select:focus { outline: none; border-color: var(--accent); }
+.eq-form .pair { display: flex; gap: 6px; align-items: center; }
+.eq-form .wide { grid-column: 1 / -1; }
+.eq-buttons { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.eq-buttons .primary, .eq-banner button { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.eq-buttons .danger { color: var(--critical); }
+.eq-origin { margin: 8px 0; padding: 6px 10px; border-left: 3px solid var(--line); font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.eq-origin.ai { border-left-color: var(--ai); }
+.eq-terms { display: flex; flex-wrap: wrap; gap: 4px; }
+.eq-chip { font-family: Consolas, monospace; font-size: 13px; padding: 0 7px; border: 1px solid var(--own); border-radius: 4px; background: var(--accent-soft); }
+.eq-chip.ai { border-color: var(--ai); background: var(--warn-soft); }
+.eq-chip.selected { background: #ffd84d; border-color: #111; color: #111; }
+.eq-chip.lost { border-style: dashed; }
+.eq-linkrow { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 2px 0; font-size: 13px; }
+.eq-linkrow button { padding: 0 8px; }
+.eq-fact { display: grid; grid-template-columns: 120px 1fr; gap: 2px 10px; padding: 4px 0; border-bottom: 1px solid var(--line-soft); font-size: 13px; }
+.eq-fact span:first-child { color: var(--muted); }
+.eq-fact.ai span:last-child::before { content: "● "; color: var(--ai); }
+.eq-legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--muted); margin-top: 8px; }
+.eq-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; background: var(--own); }
+.eq-legend i.ai { background: var(--ai); }
+
+@media (max-width: 1100px) {
+  .eq-list { width: 190px; }
+  .eq-side { width: 300px; }
+}
+
+/* --- сменные модули ---------------------------------------------------------- */
+
+.eq-group { display: flex; align-items: center; gap: 6px; width: 100%; padding: 8px 12px 4px; font: inherit; font-size: 12px; text-align: left; color: var(--muted); background: var(--hover); border: 0; border-bottom: 1px solid var(--line-soft); position: sticky; top: 0; z-index: 1; cursor: pointer; }
+.eq-group::before { content: "▾"; width: 10px; }
+.eq-group.folded::before { content: "▸"; }
+.eq-group > span { margin-left: auto; }
+.eq-group:hover { color: var(--text); }
+.eq-terminal.module .dot { fill: rgba(22, 163, 74, 0.35); stroke: #15803d; }
+.eq-terminal.module .tag { fill: #15803d; }
+.eq-terminal.idle .dot { fill: rgba(107, 114, 128, 0.2); stroke: #6b7280; }
+.eq-terminal.idle .tag { fill: #6b7280; }
+.eq-bay-note { font-size: 12px; color: var(--muted); border-left: 3px solid var(--line); padding: 2px 0 2px 8px; margin-bottom: 4px; }
+.eq-bay-note.ai { border-left-color: var(--ai); }
+.eq-bay-note summary { cursor: pointer; }
+.eq-check { display: block; padding: 2px 0; color: inherit; }
+.eq-built { margin: 8px 0; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; }
+.eq-problem { color: var(--critical); font-weight: 600; }
+/* Тёмная тема: источник «ИИ» светлее, чтобы читался на тёмной панели. */
+:root[data-theme="dark"] #equipment-view { --ai: #e0a060; }
